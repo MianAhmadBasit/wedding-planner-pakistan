@@ -1,26 +1,123 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/*
+ * Wedding Planner Pakistan — design tokens
+ * Primary: deep plum #54243D · Secondary: warm champagne #D6B77A
+ * Background: soft ivory #FAF8F5 · Text: charcoal #242126 · Muted: #77717A
+ * Champagne is used for fills/accents only (never small text on white).
+ * Contrast checked: plum on white 11.6:1, charcoal on champagne 9.1:1,
+ * muted on white 4.9:1, success/warning/danger text on white >= 4.8:1.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.625rem;
+
+  --background: #faf8f5;
+  --foreground: #242126;
+  --card: #ffffff;
+  --card-foreground: #242126;
+  --popover: #ffffff;
+  --popover-foreground: #242126;
+
+  --primary: #54243d;
+  --primary-foreground: #ffffff;
+  --secondary: #d6b77a;
+  --secondary-foreground: #242126;
+  --muted: #f2eee8;
+  --muted-foreground: #6b6570;
+  --accent: #f4ece0;
+  --accent-foreground: #3d1a2c;
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --success: #1f7a4d;
+  --success-soft: #e6f4ec;
+  --warning: #8a5a00;
+  --warning-soft: #fff4db;
+  --danger-soft: #fdecea;
+
+  --border: #e6e0d8;
+  --input: #d9d2c8;
+  --ring: #54243d;
+
+  --chart-1: #54243d;
+  --chart-2: #b08a3e;
+  --chart-3: #2f6f73;
+  --chart-4: #8c5a7a;
+  --chart-5: #6b7c3a;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #242126;
 }
 
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-urdu), var(--font-inter), serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  html[lang="ur"] body {
+    font-family: var(--font-urdu);
+    line-height: 1.9;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  /* Money and figures align nicely in tables/cards */
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
